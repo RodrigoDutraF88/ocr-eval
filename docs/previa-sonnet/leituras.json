@@ -1,0 +1,309 @@
+{
+ "sint_0009": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOLINA COMUM",
+    "combustivel": "gasolina_comum",
+    "condicao": "nao_informada",
+    "preco": "5.89",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL",
+    "combustivel": "etanol",
+    "condicao": "nao_informada",
+    "preco": "3.86",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [
+   "distancia"
+  ],
+  "refazer_foto": false
+ },
+ "sint_0068": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOLINA ADITIVADA",
+    "combustivel": "gasolina_aditivada",
+    "condicao": "nao_informada",
+    "preco": "6.89",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL COMUM",
+    "combustivel": "etanol",
+    "condicao": "nao_informada",
+    "preco": "3.93",
+    "legivel": true
+   },
+   {
+    "texto_produto": "S-10",
+    "combustivel": "diesel_s10",
+    "condicao": "nao_informada",
+    "preco": "6.11",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [
+   "reflexo"
+  ],
+  "refazer_foto": false
+ },
+ "sint_0071": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOLINA COMUM",
+    "combustivel": "gasolina_comum",
+    "condicao": "a_vista",
+    "preco": "6.89",
+    "legivel": true
+   },
+   {
+    "texto_produto": "GASOLINA COMUM",
+    "combustivel": "gasolina_comum",
+    "condicao": "credito",
+    "preco": "7.09",
+    "legivel": true
+   },
+   {
+    "texto_produto": "GASOLINA PREMIUM",
+    "combustivel": "gasolina_premium",
+    "condicao": "a_vista",
+    "preco": "6.89",
+    "legivel": true
+   },
+   {
+    "texto_produto": "GASOLINA PREMIUM",
+    "combustivel": "gasolina_premium",
+    "condicao": "credito",
+    "preco": "6.99",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL",
+    "combustivel": "etanol",
+    "condicao": "a_vista",
+    "preco": "3.78",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL",
+    "combustivel": "etanol",
+    "condicao": "credito",
+    "preco": "3.88",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [],
+  "refazer_foto": false
+ },
+ "sint_0090": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOL. ADIT.",
+    "combustivel": "gasolina_aditivada",
+    "condicao": "nao_informada",
+    "preco": "7.21",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL",
+    "combustivel": "etanol",
+    "condicao": "nao_informada",
+    "preco": "4.70",
+    "legivel": true
+   },
+   {
+    "texto_produto": "DIESEL S500",
+    "combustivel": "diesel_s500",
+    "condicao": "nao_informada",
+    "preco": "5.78",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [
+   "chuva",
+   "placa_cortada"
+  ],
+  "refazer_foto": false
+ },
+ "sint_0104": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GAS. COMUM",
+    "combustivel": "gasolina_comum",
+    "condicao": "nao_informada",
+    "preco": "6.69",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL",
+    "combustivel": "etanol",
+    "condicao": "nao_informada",
+    "preco": "4.59",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [
+   "reflexo"
+  ],
+  "refazer_foto": false
+ },
+ "sint_0105": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOL. ADIT.",
+    "combustivel": "gasolina_aditivada",
+    "condicao": "nao_informada",
+    "preco": "6.83",
+    "legivel": true
+   },
+   {
+    "texto_produto": "DIESEL S10",
+    "combustivel": "diesel_s10",
+    "condicao": "nao_informada",
+    "preco": "6.38",
+    "legivel": true
+   },
+   {
+    "texto_produto": "DIESEL S500 ADIT.",
+    "combustivel": "diesel_s500_aditivado",
+    "condicao": "nao_informada",
+    "preco": "6.88",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [],
+  "refazer_foto": false
+ },
+ "sint_0164": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOLINA",
+    "combustivel": "gasolina_comum",
+    "condicao": "nao_informada",
+    "preco": "6.28",
+    "legivel": true
+   },
+   {
+    "texto_produto": "G. ADITIVADA",
+    "combustivel": "gasolina_aditivada",
+    "condicao": "nao_informada",
+    "preco": "6.43",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL COMUM",
+    "combustivel": "etanol",
+    "condicao": "nao_informada",
+    "preco": "4.24",
+    "legivel": true
+   },
+   {
+    "texto_produto": "DIESEL S-10",
+    "combustivel": "diesel_s10",
+    "condicao": "nao_informada",
+    "preco": "6.06",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [],
+  "refazer_foto": false
+ },
+ "sint_0169": {
+  "placa_visivel": false,
+  "precos": [],
+  "problemas_foto": [],
+  "refazer_foto": false
+ },
+ "sint_0188": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "",
+    "combustivel": "outro",
+    "condicao": "nao_informada",
+    "preco": null,
+    "legivel": false
+   },
+   {
+    "texto_produto": "",
+    "combustivel": "outro",
+    "condicao": "nao_informada",
+    "preco": null,
+    "legivel": false
+   },
+   {
+    "texto_produto": "",
+    "combustivel": "outro",
+    "condicao": "nao_informada",
+    "preco": null,
+    "legivel": false
+   }
+  ],
+  "problemas_foto": [
+   "desfoque",
+   "distancia"
+  ],
+  "refazer_foto": true
+ },
+ "sint_0190": {
+  "placa_visivel": true,
+  "precos": [
+   {
+    "texto_produto": "GASOLINA C",
+    "combustivel": "gasolina_comum",
+    "condicao": "a_vista",
+    "preco": "7.14",
+    "legivel": true
+   },
+   {
+    "texto_produto": "GASOLINA C",
+    "combustivel": "gasolina_comum",
+    "condicao": "credito",
+    "preco": "7.44",
+    "legivel": true
+   },
+   {
+    "texto_produto": "GASOL. ADIT.",
+    "combustivel": "gasolina_aditivada",
+    "condicao": "a_vista",
+    "preco": "7.93",
+    "legivel": true
+   },
+   {
+    "texto_produto": "GASOL. ADIT.",
+    "combustivel": "gasolina_aditivada",
+    "condicao": "credito",
+    "preco": "8.03",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL COMUM",
+    "combustivel": "etanol",
+    "condicao": "a_vista",
+    "preco": "4.40",
+    "legivel": true
+   },
+   {
+    "texto_produto": "ETANOL COMUM",
+    "combustivel": "etanol",
+    "condicao": "credito",
+    "preco": "4.50",
+    "legivel": true
+   }
+  ],
+  "problemas_foto": [
+   "desfoque"
+  ],
+  "refazer_foto": false
+ }
+}

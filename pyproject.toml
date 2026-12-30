@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocr-eval"
+version = "0.1.0"
+description = "Avaliação de modelos de visão na leitura de placas de preço de postos"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.25",
+    "filelock>=3.16",
+    "google-genai>=3.12",
+    "numpy>=2.0",
+    "opencv-python-headless>=4.10",
+    "pillow>=11.0",
+    "pydantic>=2.9",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: passa pelo Promptfoo de verdade (exige npm install)"]

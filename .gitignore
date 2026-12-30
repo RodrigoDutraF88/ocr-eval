@@ -1,0 +1,17 @@
+# segredos
+.env
+
+# ambientes
+.venv/
+node_modules/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# estado local: cache de respostas, registro de gasto, histórico do Promptfoo
+.estado/
+
+# fotos e resultados brutos
+dados/*/*
+!dados/*/README.md
+resultados/

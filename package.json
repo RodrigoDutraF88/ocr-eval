@@ -1,0 +1,11 @@
+{
+  "name": "ocr-eval-promptfoo",
+  "private": true,
+  "description": "Promptfoo com versão fixa, usado por python -m ocr_eval",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26"
+  },
+  "dependencies": {
+    "promptfoo": "0.128.0"
+  }
+}

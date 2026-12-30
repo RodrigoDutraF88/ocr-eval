@@ -1,0 +1,61 @@
+# Cada experimento muda uma coisa por vez. "bracos" são as combinações comparadas:
+# modelo + prompt + pré-processamento.
+#
+# referencia: braço contra o qual os outros são comparados no teste pareado.
+#             null = compara todos os pares (com correção de Holm).
+# sem_cache:  ignora o cache do adaptador (obrigatório quando repeticoes > 1).
+#
+# preprocessamento: {tipo: original}
+#                   {tipo: redimensionar, lado_max: 1024}
+#                   {tipo: clahe}
+#                   {tipo: recorte}        usa a coluna "recorte" do gabarito
+
+experimentos:
+  simulado:
+    descricao: Exercita todo o fluxo com modelos simulados, sem chave e sem custo.
+    referencia: simulado-barato
+    bracos:
+      - {nome: simulado-perfeito, modelo: simulado-perfeito, prompt: v1_baseline}
+      - {nome: simulado-barato, modelo: simulado-barato, prompt: v1_baseline}
+      - {nome: simulado-cuidadoso, modelo: simulado-cuidadoso, prompt: v1_baseline}
+
+  simulado_consistencia:
+    descricao: Consistência com modelo simulado, 5 leituras por foto.
+    referencia: null
+    repeticoes: 5
+    sem_cache: true
+    max_fotos: 30
+    bracos:
+      - {nome: simulado-barato, modelo: simulado-barato, prompt: v1_baseline}
+
+  # Pagos: só rodam com chave e com --autorizo-gasto.
+  sonnet_gemini:
+    descricao: Piloto do Claude Sonnet contra os Gemini atuais, 10 fotos em cada modelo.
+    referencia: null
+    max_fotos: 10
+    bracos:
+      - {nome: claude-sonnet-5-6, modelo: claude-sonnet-5-6, prompt: v1_baseline}
+      - {nome: gemini-4-hydrogen, modelo: gemini-4-hydrogen, prompt: v1_baseline}
+      - {nome: gemini-3.5-flash-lite, modelo: gemini-3.5-flash-lite, prompt: v1_baseline}
+
+  piloto:
+    descricao: 10 fotos em cada modelo, para comparar custo real com estimativa.
+    referencia: null
+    max_fotos: 10
+    bracos:
+      - {nome: gemini-2.5-flash-lite, modelo: gemini-2.5-flash-lite, prompt: v1_baseline}
+      - {nome: gemini-3.5-flash-lite, modelo: gemini-3.5-flash-lite, prompt: v1_baseline}
+      - {nome: claude-haiku-5-5, modelo: claude-haiku-5-5, prompt: v1_baseline}
+      - {nome: claude-sonnet-5-6, modelo: claude-sonnet-5-6, prompt: v1_baseline}
+      - {nome: gemini-4-hydrogen, modelo: gemini-4-hydrogen, prompt: v1_baseline}
+      - {nome: claude-opus-5-6, modelo: claude-opus-5-6, prompt: v1_baseline}
+
+  comparacao_modelos:
+    descricao: Mesmo prompt e mesmo arquivo de imagem em todos os modelos.
+    referencia: null   # trocar pelo modelo atual quando ele for informado
+    bracos:
+      - {nome: gemini-2.5-flash-lite, modelo: gemini-2.5-flash-lite, prompt: v1_baseline}
+      - {nome: gemini-3.5-flash-lite, modelo: gemini-3.5-flash-lite, prompt: v1_baseline}
+      - {nome: claude-haiku-5-5, modelo: claude-haiku-5-5, prompt: v1_baseline}
+      - {nome: claude-sonnet-5-6, modelo: claude-sonnet-5-6, prompt: v1_baseline}
+      - {nome: gemini-4-hydrogen, modelo: gemini-4-hydrogen, prompt: v1_baseline}

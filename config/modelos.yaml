@@ -1,0 +1,131 @@
+# Preços em US$ por milhão de tokens, plano pago padrão.
+# Fontes: https://platform.claude.com/docs/en/about-claude/pricing
+#         https://aistudio.google.com/docs/pricing
+#
+# tokens_imagem: como estimar os tokens da foto antes da chamada
+#   claude_patches  ceil(l/28) * ceil(a/28), com teto (documentação de visão da Anthropic)
+#   fixo            valor único por imagem (media_resolution padrão do Gemini 3 e 4)
+#   gemini_blocos   258 tokens por bloco (Gemini 2.5)
+# O custo real sempre vem dos tokens informados na resposta, nunca desta estimativa.
+
+consultado_em: "2026-12-30"
+
+modelos:
+  # ---------------------------------------------------------------- pagos
+  modelo-atual:
+    provedor: pendente
+    papel: referência obrigatória
+    observacao: >-
+      Modelo e prompt em produção ainda não informados. Desde 2026-12-01 o Google
+      redireciona gemini-2.5-flash para gemini-3.5-flash-lite.
+
+  gemini-2.5-flash-lite:
+    provedor: gemini
+    papel: barato
+    preco_entrada: 0.10
+    preco_saida: 0.40
+    tokens_imagem: {tipo: gemini_blocos}
+    max_tokens_saida: 4000
+    parametros: {}
+    observacao: >-
+      Acesso limitado a projetos que já usavam modelos 2.5. Raciocínio desligado por padrão.
+
+  gemini-3.5-flash-lite:
+    provedor: gemini
+    papel: barato
+    preco_entrada: 0.30
+    preco_saida: 2.50
+    tokens_imagem: {tipo: fixo, valor: 1120}
+    max_tokens_saida: 4000
+    parametros: {thinking_level: minimal}
+    observacao: temperature e top_p são ignorados pela API sem aviso; omitidos.
+
+  claude-haiku-5-5:
+    provedor: anthropic
+    papel: barato
+    preco_entrada: 0.10
+    preco_saida: 0.50
+    tokens_imagem: {tipo: claude_patches, lado_max: 2576, tokens_max: 4784}
+    max_tokens_saida: 4000
+    parametros: {thinking: disabled, effort: low}
+    observacao: Preço para prompts de até 100 mil tokens. temperature omitida.
+
+  claude-sonnet-5-6:
+    provedor: anthropic
+    papel: intermediário
+    preco_entrada: 2.00
+    preco_saida: 10.00
+    tokens_imagem: {tipo: claude_patches, lado_max: 2576, tokens_max: 4784}
+    max_tokens_saida: 4000
+    parametros: {effort: low}
+    observacao: O raciocínio não pode ser desligado. temperature omitida (a API recusa).
+
+  gemini-4-hydrogen:
+    provedor: gemini
+    papel: intermediário
+    preco_entrada: 1.50
+    preco_saida: 7.50
+    tokens_imagem: {tipo: fixo, valor: 1120}
+    max_tokens_saida: 4000
+    parametros: {thinking_level: low}
+    observacao: low é o menor nível de raciocínio aceito.
+
+  claude-opus-5-6:
+    provedor: anthropic
+    papel: teto de qualidade, em poucas fotos
+    preco_entrada: 4.00
+    preco_saida: 20.00
+    tokens_imagem: {tipo: claude_patches, lado_max: 2576, tokens_max: 4784}
+    max_tokens_saida: 4000
+    parametros: {effort: low}
+    observacao: Exige retenção de dados por 30 dias na Anthropic.
+
+  # ---------------------------------------------------------------- simulados
+  # Não chamam API. Preços e latências são fictícios, só para exercitar o código.
+  # erros: probabilidade por foto de cada falha introduzida de propósito (no máximo uma
+  # por foto). adivinha_ilegivel é a chance de "chutar" cada preço ilegível.
+  simulado-perfeito:
+    provedor: simulado
+    familia: simulado_a
+    papel: controle
+    preco_entrada: 0.10
+    preco_saida: 0.50
+    tokens_imagem: {tipo: fixo, valor: 1000}
+    max_tokens_saida: 2000
+    latencia_ms: 1500
+    erros: {}
+
+  simulado-barato:
+    provedor: simulado
+    familia: simulado_a
+    papel: barato
+    preco_entrada: 0.10
+    preco_saida: 0.50
+    tokens_imagem: {tipo: fixo, valor: 1000}
+    max_tokens_saida: 2000
+    latencia_ms: 1500
+    erros:
+      digito: 0.12
+      troca_combustivel: 0.04
+      troca_condicao: 0.03
+      omissao: 0.04
+      invencao: 0.03
+      recusa_indevida: 0.05
+      json_invalido: 0.02
+      falha_api: 0.02
+      adivinha_ilegivel: 0.40
+
+  simulado-cuidadoso:
+    provedor: simulado
+    familia: simulado_b
+    papel: intermediário
+    preco_entrada: 2.00
+    preco_saida: 10.00
+    tokens_imagem: {tipo: fixo, valor: 2000}
+    max_tokens_saida: 2000
+    latencia_ms: 4000
+    erros:
+      digito: 0.03
+      omissao: 0.01
+      recusa_indevida: 0.08
+      adivinha_ilegivel: 0.05

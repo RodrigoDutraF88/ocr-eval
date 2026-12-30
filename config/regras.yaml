@@ -1,0 +1,56 @@
+# Regras de negócio aplicadas DEPOIS da leitura. Nunca alteram o valor lido.
+
+# Faixas plausíveis em R$ por litro (m³ no GNV). PROVISÓRIAS: escolhidas para o
+# projeto, sem fonte oficial. Revise com os preços da sua região.
+faixas:
+  gasolina_comum: ["4.50", "8.50"]
+  gasolina_aditivada: ["4.60", "8.90"]
+  gasolina_premium: ["5.50", "11.00"]
+  etanol: ["2.80", "6.50"]
+  etanol_aditivado: ["2.90", "6.80"]
+  diesel_s10: ["4.50", "8.50"]
+  diesel_s10_aditivado: ["4.60", "8.90"]
+  diesel_s500: ["4.40", "8.30"]
+  diesel_s500_aditivado: ["4.50", "8.60"]
+  gnv: ["3.00", "7.50"]
+
+# As faixas só valem para fotos tiradas a partir deste ano. Foto mais antiga, ou sem
+# data, não passa por essa regra (um preço de 2007 cairia fora da faixa sem ser erro).
+faixas_validas_desde: 2025
+
+# A ANP exige duas casas no painel desde maio de 2022 (Resolução 858/2021).
+# Três casas com a última zerada equivalem a duas.
+casas_decimais: 2
+
+# Diferença máxima para o último preço conhecido do posto. Inativa sem histórico.
+variacao_maxima_percentual: 12
+
+# [maior, menor]: alerta quando o primeiro está mais barato que o segundo,
+# na mesma condição de pagamento.
+relacoes_combustivel:
+  - [gasolina_aditivada, gasolina_comum]
+  - [gasolina_premium, gasolina_comum]
+  - [etanol_aditivado, etanol]
+  - [diesel_s10_aditivado, diesel_s10]
+  - [diesel_s500_aditivado, diesel_s500]
+  - [gasolina_comum, etanol]
+
+# [maior, menor]: alerta quando, no mesmo combustível, a primeira condição está mais barata.
+relacoes_condicao:
+  - [credito, a_vista]
+  - [credito, app_ou_fidelidade]
+  - [prazo, a_vista]
+
+# Critério de decisão, fixado antes de ver os resultados.
+decisao:
+  provisorio: true
+  custo_max_usd_por_mil_fotos: 10
+  fotos_por_mes: 10000          # usado para mostrar o custo mensal
+  latencia_p95_max_ms: 10000
+  significancia: 0.05
+
+# Sorteio de preços do gerador sintético
+gerador:
+  centavos_confundiveis: [89, 69, 99, 59, 86, 88, 83, 93, 39, 38]
+  proporcao_confundiveis: 0.45
+  proporcao_tres_casas: 0.04
